@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background: linear-gradient(135deg,
+            #0f172a,
+            #1e3a8a,
+            #2563eb);
+
+    animation: fondo 10s infinite alternate;
+}
+
+@keyframes fondo {
+    from {
+        filter: hue-rotate(0deg);
+    }
+
+    to {
+        filter: hue-rotate(25deg);
+    }
+}
+
+.tarjeta {
+    width: 420px;
+    padding: 35px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, .1);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(255, 255, 255, .2);
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, .2);
+
+    animation: flotar 4s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.icono {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #e5e7eb;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+
+    background: white;
+    color: #2563eb;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#mensaje {
+    display: none;
+    margin-top: 25px;
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+    animation: aparecer 2s forwards;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.corazon {
+    position: absolute;
+    font-size: 25px;
+    animation: subir 7s linear forwards;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-150px);
+        opacity: 0;
+    }
+}
+
+.confeti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: caer 4s linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
